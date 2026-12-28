@@ -84,6 +84,7 @@ export default function App() {
   useEffect(() => {
     let alive = true;
     const urls = [
+      '/art/brand/monster-jam.webp',
       '/art/meadow.webp',
       ...TYPES.map((t) => '/art/eggs/' + t.id + '.webp'),
       ...Array.from({ length: 3 }, (_, i) => '/art/performance-' + i + '.webp'),

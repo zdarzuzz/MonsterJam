@@ -1,14 +1,12 @@
 import React from 'react';
 import { TYPES } from '../data/monsters.js';
 import { Sprite } from './MonsterSprite.jsx';
+import { BrandLogo } from './BrandLogo.jsx';
 
 export function Loader({ progress }) {
   return (
     <div className="loader paper">
-      <div className="loader-logo">
-        monster<span>jam</span>
-        <b>.</b>
-      </div>
+      <BrandLogo className="loader-logo" />
       <div className="loader-monsters">
         {[TYPES[0], TYPES[4], TYPES[8]].map((t, i) => (
           <div className="loader-dance" key={t.id} style={{ animationDelay: i * 0.13 + 's' }}>

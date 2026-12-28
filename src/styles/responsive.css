@@ -31,16 +31,6 @@
     padding: 9px 12px;
     min-height: 94px;
   }
-  .brand-mark {
-    width: 32px;
-    height: 36px;
-  }
-  .brand-mark i {
-    width: 3px;
-  }
-  .brand-mark i:nth-child(3) {
-    height: 25px;
-  }
   .egg-title {
     display: none;
   }
@@ -119,12 +109,9 @@
   .egg > span:not(.sprite) {
     font-size: 10px;
   }
-  .brand-mark {
-    width: 30px;
-    height: 31px;
-  }
-  .wordmark {
-    font-size: 26px;
+  .brand-logo:not(.loader-logo) {
+    width: 180px;
+    max-width: 60vw;
   }
   .workspace,
   .workspace.with-inspector {

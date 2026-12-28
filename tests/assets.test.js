@@ -4,6 +4,7 @@ import { resolveAssetUrl } from '../src/utils/assets.js';
 import { TYPES } from '../src/data/monsters.js';
 import { existsSync } from 'node:fs';
 const allMedia = [
+  'art/brand/monster-jam.webp',
   'art/meadow.webp',
   ...TYPES.map((t) => 'art/eggs/' + t.id + '.webp'),
   ...TYPES.map((t) => 'art/sleep/' + t.id + '.webp'),

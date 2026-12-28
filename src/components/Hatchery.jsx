@@ -3,6 +3,7 @@ import { TYPES } from '../data/monsters.js';
 import { CAPACITY, COOLDOWN } from '../logic/ensemble.js';
 import { Icon } from './Controls.jsx';
 import { Sprite } from './MonsterSprite.jsx';
+import { BrandLogo } from './BrandLogo.jsx';
 
 export function Hatchery({
   clearing,
@@ -33,17 +34,7 @@ export function Hatchery({
         }}
         title="Вернуться к поляне"
       >
-        <span className="brand-mark">
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className="wordmark">
-          monster<span>jam</span>
-          <i>.</i>
-        </span>
+        <BrandLogo />
       </button>
       <div className="egg-library" data-tour="eggs">
         <div className="egg-title">
