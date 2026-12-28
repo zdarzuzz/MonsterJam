@@ -44,7 +44,7 @@ button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
 .monster{position:absolute;transform:translate(-50%,-67%);width:clamp(55px,15%,180px);aspect-ratio:1.064;display:block;background:transparent;border:0;padding:0;overflow:visible;cursor:grab;isolation:isolate;transition:filter .15s,left .18s ease,top .18s ease;filter:drop-shadow(0 3px 1px #24402430)}
 .monster:not(.departing):hover{filter:drop-shadow(0 0 5px #fff3a7) brightness(1.045);transform:translate(-50%,-70%)!important;z-index:20!important}
 .monster:not(.departing):active{cursor:grabbing;transform:translate(-50%,-67%)!important}
-.sprite{display:block;width:100%;aspect-ratio:1.064;background-image:var(--sprite-img);background-size:500% 300%;background-repeat:no-repeat;background-position:var(--sprite-x) var(--sprite-y);flex-shrink:0}
+.sprite{display:block;width:100%;aspect-ratio:1.064;background-size:500% 300%;background-repeat:no-repeat;background-position:var(--sprite-x) var(--sprite-y);flex-shrink:0}
 .sprite-playing{animation:sprite-cycle .30s steps(1,end) infinite}
 @keyframes sprite-cycle{0%,100%{background-position:50% var(--sprite-y)}50%{background-position:75% var(--sprite-y)}}
 .monster-fx{display:block;position:relative;z-index:1;transform:scaleX(calc(1 + var(--res)*.13)) skewX(calc(var(--dist)*-8deg))}

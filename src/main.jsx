@@ -17,7 +17,7 @@ function Sprite({type,frame='idle',active=false,className='',effects={},beat=.56
  const egg=frame==='egg',sleeping=frame==='sleep',newArt=!egg&&!sleeping;
  const x={egg:0,idle:0,play:0,play2:20}[frame]??0;
  const url=assetUrl(egg?'art/eggs/'+type.id+'.webp':sleeping?'art/sleep/'+type.id+'.webp':'art/performance-'+type.sheet+'.webp');
- return <span aria-hidden="true" className={'sprite '+(egg?'egg-frame ':sleeping?'sleep-frame ':'performance-atlas ')+className+(active&&newArt?' sprite-playing':'')} style={{'--sprite-img':'url('+url+')','--sprite-y':egg||sleeping?'0%':type.row*50+'%','--sprite-x':x+'%','--anim-time':Math.min(.85,Math.max(.48,beat))+'s','--distort':effects.distortion||0,'--resonance':effects.resonance||0,'--reverb':effects.reverb||0,'--delay':effects.delay||0}}/>;
+ return <span aria-hidden="true" className={'sprite '+(egg?'egg-frame ':sleeping?'sleep-frame ':'performance-atlas ')+className+(active&&newArt?' sprite-playing':'')} style={{backgroundImage:'url('+JSON.stringify(url)+')','--sprite-y':egg||sleeping?'0%':type.row*50+'%','--sprite-x':x+'%','--anim-time':Math.min(.85,Math.max(.48,beat))+'s','--distort':effects.distortion||0,'--resonance':effects.resonance||0,'--reverb':effects.reverb||0,'--delay':effects.delay||0}}/>;
 }
 // A visual-only snapshot is left behind for the bubble burst. The musical voice is gone immediately.
 const POP_MS=560;

@@ -36,7 +36,7 @@ Select any performer to show its settings and the small **Удалить** butto
 
 ## Hosting
 
-The production build uses relative asset URLs and works both on a separate domain and under a project subdirectory on GitHub Pages. The complete static site is generated in `dist/` with `npm run build`.
+The production build uses a relative Vite base. Runtime art and audio paths are resolved into absolute URLs against the page address, so stylesheets in assets/ cannot accidentally resolve monster images from the wrong directory. The same build works on a dedicated domain and under any GitHub Pages project subdirectory. The complete static site is generated in `dist/` with `npm run build`.
 
 ### GitHub Pages
 
