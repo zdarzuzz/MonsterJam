@@ -1,0 +1,184 @@
+/* V2: repeatable hatchery and six-frame performance cycles. */
+.egg {
+  position: relative;
+  isolation: isolate;
+}
+.egg-count,
+.egg-timer {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #72543c;
+  color: #fff7e8;
+  border: 1px solid #f8eacb;
+  border-radius: 10px;
+  min-width: 17px;
+  height: 17px;
+  line-height: 15px;
+  padding: 0 4px;
+  font-size: 10px;
+  text-align: center;
+  font-weight: 900;
+  z-index: 3;
+}
+.egg-timer {
+  right: auto;
+  left: 4px;
+  background: #a56a4d;
+}
+.egg.recharging {
+  cursor: wait;
+}
+.egg.recharging .sprite {
+  opacity: 0.48;
+  filter: saturate(0.65);
+}
+.egg-recharge-track {
+  position: absolute;
+  bottom: 0;
+  left: 6px;
+  right: 6px;
+  height: 3px;
+  border-radius: 10px;
+  background: #85644620;
+  overflow: hidden;
+  opacity: 0;
+}
+.egg.recharging .egg-recharge-track {
+  opacity: 1;
+}
+.egg-recharge-track:after {
+  content: '';
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  width: var(--egg-fill, 100%);
+  background: var(--egg-color);
+  transition: width 0.2s linear;
+}
+.field-banner {
+  flex-wrap: wrap;
+  max-width: calc(100% - 30px);
+}
+.field-key,
+.full-banner {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  background: #fff5dedb;
+  color: #536740;
+  border: 1px solid #5b654d8f;
+  border-radius: 20px;
+  padding: 7px 11px;
+  box-shadow: 0 2px 0 #302b2420;
+}
+.field-full,
+.full-banner {
+  background: #f9d1b4;
+  color: #873b2b;
+  border-color: #ad7351;
+}
+.monster {
+  width: clamp(25px, var(--crowd-width, 15%), 180px);
+  transition:
+    filter 0.15s,
+    left 0.18s ease,
+    top 0.18s ease,
+    width 0.35s ease;
+}
+.monster-fx {
+  transition: transform 0.2s ease;
+}
+.performance-atlas {
+  background-size: 600% 300%;
+  transform-origin: 50% 85%;
+}
+.performance-atlas.sprite-playing {
+  animation:
+    performance-cycle var(--anim-time, 0.56s) steps(1, end) infinite,
+    performance-sway var(--anim-time, 0.56s) ease-in-out infinite;
+}
+.monster.alive .performance-atlas:not(.sprite-playing) {
+  animation: idle-breath 2.4s ease-in-out infinite;
+}
+@keyframes performance-cycle {
+  0% {
+    background-position: 0% var(--sprite-y);
+  }
+  16.6667% {
+    background-position: 20% var(--sprite-y);
+  }
+  33.3333% {
+    background-position: 40% var(--sprite-y);
+  }
+  50% {
+    background-position: 60% var(--sprite-y);
+  }
+  66.6667% {
+    background-position: 80% var(--sprite-y);
+  }
+  83.3333% {
+    background-position: 100% var(--sprite-y);
+  }
+  100% {
+    background-position: 100% var(--sprite-y);
+  }
+}
+@keyframes performance-sway {
+  0%,
+  100% {
+    transform: rotate(-0.65deg) translateY(0);
+  }
+  50% {
+    transform: rotate(0.65deg) translateY(-1.4%);
+  }
+}
+@keyframes idle-breath {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.982);
+  }
+}
+@media (max-width: 760px) {
+  .monster {
+    width: clamp(23px, var(--crowd-width, 15%), 107px);
+  }
+  .field-banner {
+    gap: 4px;
+    max-width: calc(100% - 16px);
+  }
+  .field-key,
+  .full-banner {
+    font-size: 10px;
+    padding: 5px 7px;
+  }
+  .egg-count,
+  .egg-timer {
+    font-size: 9px;
+    min-width: 15px;
+    height: 15px;
+    line-height: 13px;
+    padding: 0 3px;
+    top: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .performance-atlas.sprite-playing {
+    animation: performance-cycle calc(var(--anim-time, 0.56s) * 1.5) steps(1, end) infinite;
+  }
+  .monster.alive .performance-atlas:not(.sprite-playing) {
+    animation: none;
+  }
+}
+.sample-note {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #7a6651;
+  background: #f4e3c9;
+  border-radius: 8px;
+  padding: 8px 10px;
+}

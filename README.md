@@ -11,16 +11,58 @@ node --test tests/*.test.js
 npm run build
 ```
 
-## Architecture
+## Структура кода / Architecture
 
-- `src/monsters.js` — nine character species, diatonic pitches and original harmonized step patterns.
-- `src/ensemble.js` — individual performer identity, 12×8 meadow capacity, five-second egg regeneration, save migration and adaptive ensemble gain.
-- `src/timbres.js` — additive/modal acoustic sound modelling, with exciter spectra corresponding to selectable wave shapes.
-- `public/sounds/` — five original, generated and edited one-shot Foley sounds (creature call, whisper, earthy stomp, twig crack, wing flutter), mono PCM WAV.
-- `src/audio.js` — hybrid Web Audio sample playback and acoustic oscillator modelling, ADSR, filter resonance, distortion, shared delay and convolution-reverb buses with individual sends, per-voice mixer, master compressor and audio recording.
-- `src/main.jsx` — meadow grid, drag and drop, inspector, tutorial, transport, save/import/share and loading.
-- `src/style.css` — responsive layout, six-frame performance loops, interface feedback and visual effects.
-- `public/art/` — original generated meadow, nine original individual egg illustrations, individual sleep illustrations and 6×3 transparent performance atlases, compressed as WebP.
+Проект использует четыре технологии: HTML для точки входа, CSS для визуальной части, JavaScript для логики и синтеза, React (JSX) для интерфейса. Vite нужен только для разработки и сборки; опубликованная версия работает как статический сайт.
+
+```text
+MonsterJam/
+├── index.html              # HTML: точка входа, метатеги, фавикон
+├── src/
+│   ├── main.jsx            # React: подключение приложения к HTML
+│   ├── App.jsx             # Состояние, таймер секвенсора, действия пользователя
+│   ├── components/         # React-компоненты интерфейса
+│   │   ├── Hatchery.jsx     # Ясли и восстановление яиц
+│   │   ├── Meadow.jsx       # Поляна, размещение и удаление монстров
+│   │   ├── Inspector.jsx    # Ноты, секвенсор, ADSR и индивидуальные эффекты
+│   │   ├── MonsterSprite.jsx # Покадровая анимация, сон, лопающийся пузырь
+│   │   ├── MixerDialog.jsx  # Микшер и общие эффекты
+│   │   ├── Transport.jsx    # Play, Stop, Запись, BPM, экспорт/импорт
+│   │   ├── Controls.jsx     # Общие кнопки, иконки и регуляторы
+│   │   ├── Tutorial.jsx     # Интерактивное обучение
+│   │   ├── Loader.jsx       # Экран загрузки
+│   │   └── *Dialog.jsx, Modal.jsx # Модальные окна
+│   ├── styles/             # CSS: модули стилей в порядке каскада
+│   │   ├── index.css        # Подключение таблиц стилей
+│   │   ├── base.css         # Базовые правила и переменные
+│   │   ├── meadow-layout.css # Шапка и поляна
+│   │   ├── inspector.css    # Панель настроек монстра
+│   │   ├── transport.css    # Нижняя панель управления
+│   │   ├── overlays.css     # Попапы и обучение
+│   │   ├── responsive.css   # Адаптивность
+│   │   ├── hatchery-performance.css # Яйца, темп и анимация исполнения
+│   │   ├── meadow-reset.css # Очистка поляны
+│   │   └── monster-animation.css # Сон, эффекты и удаление
+│   ├── audio/              # JavaScript: Web Audio API
+│   │   ├── engine.js        # Синтез, сэмплы, ADSR, микшер, эффекты, запись
+│   │   └── timbres.js        # Моделирование акустических тембров
+│   ├── data/monsters.js     # Девять видов, ноты и базовые партии
+│   ├── logic/ensemble.js    # Вместимость, размещение, валидация, баланс голосов
+│   └── utils/              # JavaScript: URL ресурсов, сохранение и загрузка
+│       ├── assets.js
+│       └── project.js
+├── public/                 # Исходные статические ресурсы
+│   ├── art/                 # Иллюстрации и спрайты WebP
+│   ├── sounds/              # Звуки WAV
+│   └── favicon.png
+├── tests/                  # Автоматические тесты JavaScript
+├── docs/                   # Готовая сборка для GitHub Pages
+├── package.json            # Команды и зависимости
+├── package-lock.json       # Зафиксированные версии зависимостей
+└── vite.config.js          # Настройки относительных путей сборки
+```
+
+Редактируйте исходники в `src/`, а не сжатые файлы в `docs/assets/`: этот каталог генерируется автоматически командой `npm run build:pages`. После сборки загрузите на GitHub весь проект, включая `docs/`, не включая `node_modules/`.
 
 ## Musical system
 

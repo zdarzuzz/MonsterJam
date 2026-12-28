@@ -1,0 +1,85 @@
+:root {
+  font-family: 'Trebuchet MS', Arial, system-ui, sans-serif;
+  color: #302b24;
+  background: #f4e9d8;
+  font-synthesis: none;
+  --ink: #302b24;
+  --paper: #fff6e6;
+  --cream: #f5e8d1;
+  --line: #cbb99f;
+  --accent: #d9664b;
+  --green: #59764b;
+  --pink: #d98ca2;
+  --shadow: 0 3px 0 #302b2429;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #d45e49;
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+button {
+  transition:
+    background 0.15s,
+    transform 0.15s,
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+button:hover:not(:disabled) {
+  filter: brightness(1.035);
+}
+button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.paper {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(#916f4220 0.65px, transparent 0.8px),
+    radial-gradient(#c2aa8020 0.6px, transparent 0.7px);
+  background-size:
+    5px 5px,
+    7px 7px;
+  background-position:
+    0 0,
+    2px 3px;
+}
+.app {
+  min-height: 100dvh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 0 0;
+  background: #f0e2c8;
+}
+.icon {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}

@@ -1,0 +1,188 @@
+/* V3.1 — quick reset with a tiny exodus and a reversible empty meadow. */
+.field-banner {
+  right: 15px;
+  max-width: none;
+  align-items: center;
+}
+.clear-meadow {
+  pointer-events: auto;
+  margin-left: auto;
+  min-height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border: 1px solid #765b43;
+  border-radius: 20px;
+  background: #fff0d6ed;
+  color: #9a4935;
+  font-weight: 900;
+  font-size: 12px;
+  box-shadow: 0 2px 0 #302b2420;
+}
+.clear-meadow .icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.clear-meadow:hover:not(:disabled) {
+  background: #f9d6ad;
+  border-color: #a8513d;
+  transform: translateY(-1px);
+}
+.clear-meadow:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.settings-clear {
+  color: #a8513d;
+}
+.undo-meadow {
+  pointer-events: auto;
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #8e785b;
+  border-radius: 9px;
+  padding: 8px 12px;
+  background: #f1dcae;
+  color: #584832;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 2px 0 #302b2420;
+}
+.undo-meadow:hover {
+  background: #e8c994;
+}
+.undo-meadow .icon {
+  width: 16px;
+  height: 16px;
+}
+.field-instruction > span:not(.little-flower) {
+  font-size: 13px;
+  color: #6b604e;
+}
+.is-clearing .field-cell:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.is-clearing .field-cell:hover {
+  background: inherit;
+  border: 1px solid #eef0bf26;
+}
+.is-clearing .inspector {
+  opacity: 0.78;
+  transition: opacity 0.15s;
+}
+.monster.departing {
+  pointer-events: none;
+  cursor: default;
+  z-index: 25 !important;
+  opacity: 1;
+  transition: none;
+  animation: run-away var(--escape-duration) cubic-bezier(0.36, 0.03, 0.7, 0.98) var(--escape-delay)
+    both;
+  will-change: transform, opacity;
+}
+.monster.departing.flying {
+  animation-name: fly-away;
+  animation-timing-function: cubic-bezier(0.22, 0.08, 0.54, 0.99);
+}
+.monster.departing .monster-name,
+.monster.departing .mini-energy,
+.monster.departing .ground-ring {
+  opacity: 0;
+}
+.monster.departing .sprite {
+  animation:
+    performance-cycle 0.48s steps(1, end) infinite,
+    run-bob 0.19s ease-in-out infinite alternate;
+}
+.monster.departing.flying .sprite {
+  animation:
+    performance-cycle 0.42s steps(1, end) infinite,
+    flight-bob 0.22s ease-in-out infinite alternate;
+}
+@keyframes run-away {
+  0% {
+    transform: translate(-50%, -67%);
+    opacity: 1;
+  }
+  10% {
+    transform: translate(-50%, -67%) rotate(calc(var(--escape-dir) * -8deg)) scale(0.97, 1.04);
+  }
+  35% {
+    transform: translate(-50%, -67%)
+      translate(calc(var(--escape-x) * 0.18), calc(var(--escape-y) * 0.18 - 2vh))
+      rotate(calc(var(--escape-dir) * 7deg));
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -67%) translate(var(--escape-x), var(--escape-y))
+      rotate(calc(var(--escape-dir) * 12deg)) scale(0.87);
+    opacity: 0;
+  }
+}
+@keyframes fly-away {
+  0% {
+    transform: translate(-50%, -67%) rotate(0deg);
+    opacity: 1;
+  }
+  18% {
+    transform: translate(-50%, -67%) translateY(-4vh) rotate(calc(var(--escape-dir) * 7deg));
+  }
+  60% {
+    transform: translate(-50%, -67%)
+      translate(calc(var(--escape-x) * 0.54), calc(var(--escape-y) * 0.58))
+      rotate(calc(var(--escape-dir) * 14deg)) scale(0.91);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -67%) translate(var(--escape-x), var(--escape-y))
+      rotate(calc(var(--escape-dir) * 18deg)) scale(0.68);
+    opacity: 0;
+  }
+}
+@keyframes run-bob {
+  from {
+    transform: translateY(0) scale(1.02, 0.98);
+  }
+  to {
+    transform: translateY(-13%) scale(0.98, 1.04);
+  }
+}
+@keyframes flight-bob {
+  from {
+    transform: translateY(2%) rotate(-4deg);
+  }
+  to {
+    transform: translateY(-5%) rotate(4deg);
+  }
+}
+@media (max-width: 760px) {
+  .field-banner {
+    right: 8px;
+    max-width: none;
+  }
+  .clear-meadow {
+    font-size: 10px;
+    gap: 4px;
+    padding: 5px 8px;
+    min-height: 29px;
+  }
+  .clear-meadow .icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .monster.departing {
+    animation-delay: 0ms !important;
+  }
+}
